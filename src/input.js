@@ -1,10 +1,12 @@
 export class Input {
 	static #state = {
+		/** A live feed of user input. */
 		pressedKeys: new Set(),
 	};
 
 	static state = {
-		snapshot: new Set(),
+		/** A snapshot of user input for that frame. */
+		pressedKeys: new Set(),
 		justPressed: new Set(),
 	};
 
@@ -23,7 +25,7 @@ export class Input {
 	}
 
 	static update() {
-		this.state.snapshot = new Set(this.#state.pressedKeys);
+		this.state.pressedKeys = new Set(this.#state.pressedKeys);
 
 		this.state.justPressed.clear();
 	}
